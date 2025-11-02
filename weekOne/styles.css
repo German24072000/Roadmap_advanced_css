@@ -1,0 +1,156 @@
+:root {
+  --cream-color: #fae6cd;
+  --seaweed-color: #385c68;
+  --primary-color-grey: #f1f2f6;
+  --paragraph-color: #85a6b7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/*SECOND WAY TO APPLY TWO BACKGROUND COLORS*7
+    /* body {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        background: #808080;
+    }
+
+    body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #2E8B57;
+        clip-path: polygon(0 0, 100% 0, 0 100%);
+    } */
+
+/*CLASSES FOR LATERAL MARGINS*/
+.lateral-margins {
+  margin: 0 60px;
+}
+
+/*Body super importante para marcar la raya diagonal con los 2 
+colores de fondo*/
+/* body {
+  background: linear-gradient(
+    106deg,
+    var(--seaweed-color) 54%,
+    var(--seaweed-color) 16%,
+    var(--primary-color-grey) 16%
+  );
+  height: 100vh;
+} */
+
+/*Media queries for lateral margins*/
+@media (min-width: 375px) {
+  .lateral-margins {
+    margin: 0 10px;
+  }
+}
+
+/*Media queries for elements*/
+@media (min-width: 375px) {
+  /* body {
+    position: relative;
+
+  } */
+
+  nav {
+    background-color: var(--seaweed-color);
+  }
+
+  nav ul {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+  }
+
+  #logo {
+    text-decoration: none;
+    font-size: 1em;
+    font-weight: 500;
+    color: var(--cream-color);
+  }
+
+  #hamburger-btn {
+    /* display: flex;
+    flex-direction: column;
+    row-gap: 5px;
+    align-items: end;
+    padding: 10px 10px; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: end;
+    row-gap: 5px;
+    width: 40px;
+    height: 40px;
+  }
+
+  #hamburger-btn div {
+    height: 5px;
+    background-color: var(--cream-color);
+  }
+
+  .first-line-hamburger-btn {
+    width: 100%;
+  }
+
+  .second-line-hamburger-btn {
+    width: 23px;
+  }
+
+  #main-grid-container {
+    display: grid;
+    /*repeat(numColumns, size) : set a number of columns or rows and a size for them*/
+    /*auto-fit: it puts as many columns or rows as possible*/
+    /*minmax() : set a minimum size and maximum size*/
+
+    /*In grid-template-columns with repeat(auto-fit,minmax(200px, 1fr)
+    200px sets the width at which the next column drops below the previous one*/
+    /* grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));; */
+    grid-template-columns: 1fr;
+  }
+
+  #description-container {
+    background-color: var(--seaweed-color);
+  }
+
+  h1 {
+    color: var(--cream-color);
+    font-size: 1.125em;
+  }
+
+  #description-container p {
+    color: var(--paragraph-color);
+    font-size: 1em;
+  }
+
+  #description-container button {
+    color: var(--cream-color);
+    text-transform: uppercase;
+    font-size: 1em;
+    border: 1px solid var(--cream-color);
+    padding: 10px 40px;
+    background-color: transparent;
+  }
+
+  #video-container {
+    background-color: var(--seaweed-color);
+  }
+
+  #video-container video {
+    width: 100%;
+  }
+
+  footer {
+    background-color: var(--cream-color);
+  }
+}
